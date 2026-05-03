@@ -1,0 +1,98 @@
+# Regras de Negócio: Sistema de Transporte Escolar
+
+Este documento detalha as regras de negócio para o sistema de transporte escolar, abrangendo as funcionalidades dos aplicativos do motorista e do aluno, bem como a lógica de gerenciamento de lotação e comunicação.
+
+## 1. Aplicativo do Motorista
+
+### 1.1. Início da Rota e Notificação de Lotação
+
+Quando o motorista inicia/abre o aplicativo e acessa a aba 'Lotação', ao clicar no botão 'Qt Alunos', uma mensagem automática é enviada a todos os alunos usuários daquela rota, informando sobre o início da viagem.
+
+### 1.2. Autenticação
+
+O aplicativo do motorista requer uma tela de login que utiliza autenticação via Google.
+
+### 1.3. Visualização da Lotação
+
+A aba 'Lotação' do aplicativo do motorista exibirá um layout visual de um ônibus com 45 assentos. Cada resposta positiva ('sim') de um aluno será representada por um assento na cor verde, indicando ocupação.
+
+### 1.4. Gerenciamento de Excedente de Lotação
+
+Caso o número de respostas positivas ('sim') dos alunos exceda a capacidade de 45 pessoas, o aplicativo do motorista receberá uma notificação na aba 'Notificações'. Esta notificação indicará a quantidade de alunos que precisarão ser alocados em um ônibus de suporte. Uma segunda notificação será enviada aos alunos que responderam 'sim' por último (baseado em marcadores de timestamp), informando-os que deverão utilizar o ônibus de suporte.
+
+### 1.5. Funcionalidades da Aba 'Home'
+
+A aba 'Home' do aplicativo do motorista apresentará um mapa com as seguintes informações:
+
+*   Localização atual do motorista em destaque.
+*   Localização de outros ônibus que operam na mesma cidade, representados por pontos azuis.
+
+### 1.6. Abas de Comunicação e Notificações
+
+O aplicativo do motorista incluirá as seguintes abas:
+
+*   **Chat Aluno**: Para comunicação direta com os alunos.
+*   **Chat Motorista**: Para comunicação com outros motoristas ou o gerente de rota.
+*   **Notificações**: Para receber alertas do aplicativo do gerente de rota e outras informações do sistema.
+*   **Lotação**: Conforme descrito acima.
+
+## 2. Aplicativo do Aluno
+
+### 2.1. Recebimento e Resposta à Notificação de Presença
+
+Todos os alunos receberão uma mensagem pré-programada ('Você vai hoje?') via Supabase assim que o motorista iniciar o aplicativo. Esta notificação aparecerá em destaque na tela do aplicativo do aluno, acompanhada de um alerta sonoro, e permitirá que o aluno responda 'sim' ou 'não'.
+
+### 2.2. Armazenamento de Respostas Positivas
+
+As respostas positivas ('sim') dos alunos serão armazenadas em arquivos `.xml` (ou `.xlsx` para Excel, conforme a intenção original) para fins de registro e uso mensal da capacidade do ônibus.
+
+### 2.3. Autenticação e Dados do Aluno
+
+O aplicativo do aluno terá uma tela de login via Google. O banco de dados conterá uma lista de e-mails dos alunos para autenticação no sistema.
+
+### 2.4. Funcionalidades da Aba 'Home'
+
+A aba 'Home' do aplicativo do aluno exibirá um mapa com a localização atual do ônibus (ou ônibus) correspondente à sua rota.
+
+### 2.5. Comunicação
+
+O aplicativo do aluno incluirá uma aba 'Chat' para comunicação com o motorista ou o gerente de rota.
+
+### 2.6. Configurações do Perfil
+
+A aba 'Configurações' permitirá que o aluno insira informações como nome da escola, telefone e endereço residencial. Esses dados serão utilizados para a geração de relatórios mensais pelo banco de dados.
+
+### 2.7. Solicitação de Ônibus Adicional
+
+Uma rota poderá ter até dois ônibus. A localização do segundo ônibus poderá ser solicitada pelo aluno no mapa via um menu *dropdown*, selecionando 'Ônibus 2' ou 'Segundo Ônibus'.
+
+## 3. Regras Gerais do Sistema
+
+### 3.1. Segurança de Dados (RLS)
+
+Row Level Security (RLS) deve ser ativado em todas as linhas do banco de dados para garantir a segurança e privacidade dos dados.
+
+## 4. Fluxo de Lotação e Alocação
+
+1.  Motorista inicia o aplicativo e clica em 'Qt Alunos' na aba 'Lotação'.
+2.  Mensagem 'Você vai hoje?' é enviada automaticamente aos alunos via Supabase.
+3.  Alunos respondem 'sim' ou 'não' via notificação no aplicativo.
+4.  Respostas são enviadas ao banco de dados.
+5.  Cálculo de lotação: `45 / (quantidade de respostas 'sim')`.
+6.  Se `(quantidade de respostas 'sim') > 45`:
+    *   Notificação ao motorista sobre a quantidade de alunos excedentes para o ônibus de suporte.
+    *   Segunda notificação aos últimos alunos a responder 'sim' (baseado em timestamp) informando sobre a alocação no ônibus de suporte.
+7.  Respostas 'sim' são armazenadas em arquivos `.xml` (ou `.xlsx`) para relatórios mensais.
+
+## 5. Tecnologias Sugeridas
+
+Embora não explicitamente mencionadas nas regras de negócio originais, para a implementação de um sistema como este, as seguintes tecnologias são comumente utilizadas e podem ser consideradas:
+
+*   **Frontend (Aplicativos Móveis)**: React Native com Expo ou Flutter para desenvolvimento multiplataforma.
+*   **Backend e Banco de Dados**: Firebase (para autenticação, Firestore/Realtime Database, Cloud Functions, FCM para notificações) ou Supabase (para banco de dados PostgreSQL, autenticação, RLS, Realtime).
+*   **Armazenamento de Dados**: Supabase (para dados em tempo real e RLS) e armazenamento de arquivos `.xml` (ou `.xlsx`) para relatórios.
+
+---
+
+
+**Data**: 18 de Abril de 2026

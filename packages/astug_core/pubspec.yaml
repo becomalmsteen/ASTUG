@@ -1,0 +1,19 @@
+name: astug_core
+description: Código compartilhado ASTUG (Supabase, mapa, constantes).
+publish_to: "none"
+version: 0.1.0
+
+environment:
+  sdk: ^3.8.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_dotenv: ^6.0.0
+  supabase_flutter: ^2.12.4
+  flutter_map: ^8.3.0
+  flutter_map_tile_caching: ^10.1.1
+  flutter_map_location_marker: ^10.2.0
+  geolocator: ^14.0.2
+  latlong2: ^0.9.1
+  http: ^1.2.2

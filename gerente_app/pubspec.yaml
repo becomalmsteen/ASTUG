@@ -1,0 +1,34 @@
+name: gerente_app
+description: "ASTUG — app gerente de rota (gestão de cidades, rotas e vínculos)."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.8.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  supabase_flutter: ^2.12.4
+  go_router: ^17.0.0
+  flutter_riverpod: ^3.3.1
+  google_sign_in: ^7.2.0
+  flutter_dotenv: ^6.0.0
+  intl: ^0.20.2
+  excel: ^4.0.6
+  share_plus: ^12.0.2
+  path_provider: ^2.1.5
+  postgrest: 2.7.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - .env
